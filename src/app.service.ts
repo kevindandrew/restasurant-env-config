@@ -1,11 +1,15 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService }from '@nestjs/config'
+
+
 
 @Injectable()
 export class AppService {
+  constructor(private readonly ConfigService: ConfigService){}
   getInfo() {
     return {
-      restaurant: process.env.RESTAURANT_NAME,
-      environment: process.env.NODE_ENV,
+      restaurant: this.ConfigService.getOrThrow<string>('RESTAURANT_NAME'),
+      environment: this.ConfigService.getOrThrow<string>('NODE_ENV'),
       status: 'ok',
     };
   }
